@@ -1,0 +1,101 @@
+/* Pastille contenu commercial */
+.commercial-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: commercialBadgePulse 3s ease-in-out infinite;
+}
+
+.commercial-badge svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes commercialBadgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* Variantes de la pastille */
+.commercial-badge.variant-sponsored {
+  background: linear-gradient(135deg, #5ce1e6, #4facfe);
+  box-shadow: 0 4px 12px rgba(92, 225, 230, 0.3);
+}
+
+.commercial-badge.variant-promo {
+  background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+  box-shadow: 0 4px 12px rgba(255, 217, 61, 0.3);
+}
+
+.commercial-badge.variant-ad {
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  color: #333;
+  box-shadow: 0 4px 12px rgba(168, 237, 234, 0.3);
+}
+
+/* Responsive pour la pastille */
+@media screen and (max-width: 480px) {
+  .commercial-badge {
+    top: 16px;
+    right: 16px;
+    padding: 6px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .commercial-badge svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media screen and (max-height: 600px) {
+  .commercial-badge {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* Animation d'apparition de la pastille */
+.commercial-badge {
+  animation: commercialBadgeSlideIn 0.5s ease-out, commercialBadgePulse 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes commercialBadgeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Effet hover sur desktop */
+@media (hover: hover) {
+  .commercial-badge:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    transition: all 0.2s ease-out;
+  }
+}

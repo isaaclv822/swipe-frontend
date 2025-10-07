@@ -1,0 +1,90 @@
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fefefe, #e3edf8);
+  height: 100%;
+  overflow-x: hidden;
+}
+.h1-creer {
+  font-size: 3rem;
+  color: #2c3e50;
+  text-align: center;
+  margin: 0;
+}
+.h2-creer{
+  margin-top: 0;
+}
+
+.inscrire-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px 10px 10px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header-inscrire {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.header-inscrire h1 {
+  font-size: 3rem;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.logo-container {
+  margin-top: 10px;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+}
+
+.form-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1px; 
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+
+/* Button */
+.button-confirmer {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.button-confirmer button {
+ padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-confirmer button:hover {
+   background-color: #0056b3;
+}
+
+/* Footer */
+footer {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 10px 10px;
+  font-size: 1rem;
+  width: 100%;
+}

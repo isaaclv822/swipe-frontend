@@ -1,0 +1,237 @@
+/* Indicateur de swipe */
+.swipe-indicator {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #5ce1e6, #4facfe);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 15;
+  box-shadow: 0 4px 20px rgba(92, 225, 230, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: all 0.2s ease-out;
+}
+
+.swipe-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/* Instruction de swipe pour les publications commerciales */
+.swipe-hint {
+  position: absolute;
+  bottom: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  animation: swipeHintPulse 2s ease-in-out infinite;
+}
+
+.swipe-hint-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #5ce1e6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(92, 225, 230, 0.3);
+}
+
+@keyframes swipeHintPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* Container du toast en haut */
+.toast-container {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  animation: toastSlideDown 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Toast amélioré */
+.toast-ajout-panier {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #5ce1e6, #4facfe);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(92, 225, 230, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-width: 280px;
+}
+
+.toast-icon {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: toastIconBounce 0.6s ease-out 0.2s;
+}
+
+.toast-content {
+  flex: 1;
+}
+
+.toast-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.toast-subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes toastSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-30px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIconBounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Amélioration responsive pour le swipe */
+@media screen and (max-width: 480px) {
+  .swipe-indicator {
+    left: 16px;
+    padding: 10px 16px;
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .swipe-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .swipe-hint {
+    bottom: 180px;
+  }
+
+  .swipe-hint-content {
+    padding: 6px 12px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .toast-container {
+    top: 40px;
+    left: 16px;
+    right: 16px;
+    transform: none;
+  }
+
+  .toast-ajout-panier {
+    min-width: auto;
+    width: 100%;
+    padding: 14px 20px;
+  }
+
+  .toast-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .toast-title {
+    font-size: 15px;
+  }
+
+  .toast-subtitle {
+    font-size: 11px;
+  }
+}
+
+/* Animation de feedback pour les publications commerciales */
+.video-frame[data-commercial="true"] {
+  cursor: grab;
+}
+
+.video-frame[data-commercial="true"]:active {
+  cursor: grabbing;
+}
+
+/* Effet de glow sur les publications commerciales */
+.video-frame[data-commercial="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  animation: commercialGlow 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes commercialGlow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}

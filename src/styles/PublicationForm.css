@@ -1,0 +1,36 @@
+.publication-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 400px;
+    margin: 2rem auto;
+    background-color: #111;
+    color: white;
+    border-radius: 10px;
+  }
+  
+  .publication-form input,
+  .publication-form button {
+    padding: 0.6rem;
+    border-radius: 5px;
+    border: none;
+  }
+  
+  .publication-form input {
+    background-color: #222;
+    color: white;
+  }
+  
+  .publication-form button {
+    background-color: #00c6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .publication-form button:hover {
+    background-color: #0097cc;
+  }
+  
